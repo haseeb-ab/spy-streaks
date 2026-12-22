@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 df = pd.read_csv('data/spy.csv',index_col='Date', parse_dates=['Date'])
 
@@ -15,4 +16,16 @@ print(df.tail())
 
 print(f"Up days: {df["up"].sum()}")
 print(f"down days: {len(df)-df["up"].sum()}")
-print(f"p: {df["up"].mean()}")
+p= df["up"].mean()
+print(f"p: {p:.2%}")
+
+# plotting the data
+plt.figure(figsize=(10,5))
+plt.plot(df.index, df["Close"])
+plt.title("SPY Daily Closing Price, 1993-2026 (log scale)")
+plt.xlabel("Date since 1993")
+plt.ylabel("Price (USD)")
+plt.grid(True)
+plt.yscale("log")
+plt.savefig("plots/spy_close.png", dpi=150, bbox_inches = "tight")
+plt.show()
