@@ -19,6 +19,18 @@ print(f"p: {p:.2%}")
 
 streaks = count_streaks(df["up"].tolist())
 total =longest_up=longest_down=0
+
+up_counts = {
+}
+down_counts={
+}
+
+for streak in streaks:
+    if streak[0]==0:
+        down_counts[streak[1]]=down_counts.get(streak[1],0)+1
+    else:
+         up_counts[streak[1]]=up_counts.get(streak[1],0)+1
+
 for streak in streaks:
     total+= streak[1]
    
@@ -31,7 +43,9 @@ print(f"Total days: {total}")
 print(f"longest streak of up: {longest_up}")
 print(f"longest streak of down: {longest_down}")
 
-
+print("Length   Up   Down")
+for k in range(1, longest_up + 1):
+    print(f"{k:>6} {up_counts.get(k, 0):>4} {down_counts.get(k, 0):>6}")
 
 # plotting the data
 plt.figure(figsize=(10,5))
