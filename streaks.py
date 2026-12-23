@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from streak_counter import count_streaks
 
 df = pd.read_csv('data/spy.csv',index_col='Date', parse_dates=['Date'])
 
@@ -10,6 +11,8 @@ df = df.dropna()
 
 df = df[df["return"] != 0]
 df["up"] = (df["return"]>0).astype(int)
+streaks = count_streaks(df["up"].tolist())
+print(streaks[:5])
 
 print(df.head())
 print(df.tail())
@@ -29,3 +32,4 @@ plt.grid(True)
 plt.yscale("log")
 plt.savefig("plots/spy_close.png", dpi=150, bbox_inches = "tight")
 plt.show()
+
