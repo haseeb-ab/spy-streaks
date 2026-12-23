@@ -11,16 +11,27 @@ df = df.dropna()
 
 df = df[df["return"] != 0]
 df["up"] = (df["return"]>0).astype(int)
-streaks = count_streaks(df["up"].tolist())
-print(streaks[:5])
-
-print(df.head())
-print(df.tail())
 
 print(f"Up days: {df["up"].sum()}")
 print(f"down days: {len(df)-df["up"].sum()}")
 p= df["up"].mean()
 print(f"p: {p:.2%}")
+
+streaks = count_streaks(df["up"].tolist())
+total =longest_up=longest_down=0
+for streak in streaks:
+    total+= streak[1]
+   
+    if streak[1]> longest_up and streak[0]==1:
+        longest_up=streak[1]
+    elif streak[1]>longest_down and streak[0]==0:
+        longest_down=streak[1]
+
+print(f"Total days: {total}")
+print(f"longest streak of up: {longest_up}")
+print(f"longest streak of down: {longest_down}")
+
+
 
 # plotting the data
 plt.figure(figsize=(10,5))
