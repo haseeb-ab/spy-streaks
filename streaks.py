@@ -42,10 +42,13 @@ for streak in streaks:
 print(f"Total days: {total}")
 print(f"longest streak of up: {longest_up}")
 print(f"longest streak of down: {longest_down}")
-
-print("Length   Up   Down")
+num_up = sum(up_counts.values())
+num_down = sum(down_counts.values())
+print("Length   Up   Down  expected up    expected down")
 for k in range(1, longest_up + 1):
-    print(f"{k:>6} {up_counts.get(k, 0):>4} {down_counts.get(k, 0):>6}")
+    expected_up = num_up*(p)**(k-1)*(1-p)
+    expected_down = num_down*(1-p)**(k-1)*(p)
+    print(f"{k:>6} {up_counts.get(k, 0):>4} {down_counts.get(k, 0):>6} {expected_up:>10} {expected_down:>10}")
 
 # plotting the data
 plt.figure(figsize=(10,5))
