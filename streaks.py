@@ -79,12 +79,10 @@ print("Shuffled streaks mean (1000 runs): ", sum(shuffled_counts)/len(shuffled_c
 shuffled_counts = np.array(shuffled_counts)
 average_shuffled_counts = shuffled_counts.mean()
 gap = abs(len(streaks)-average_shuffled_counts)
-print(gap)
+print("gap:", gap)
 shuffled_gap = np.abs(shuffled_counts - average_shuffled_counts)
-print(shuffled_gap[0])
 p_value = (shuffled_gap >= gap).mean()
-print(p_value)
-
+print("p-value:", p_value)
 # --- Plots ---
 
 plt.figure(figsize=(10,5))
