@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from streak_counter import count_streaks
+import numpy as np
 
 # --- Load data ---
 
@@ -18,8 +19,9 @@ p= df["up"].mean()
 print(f"p: {p:.2%}")
 
 # --- Count streaks ---
+days = df["up"].tolist()
 
-streaks = count_streaks(df["up"].tolist())
+streaks = count_streaks(days)
 total =longest_up=longest_down=0
 
 up_counts = {}
@@ -58,6 +60,30 @@ for k in range(1, longest_up + 1):
     expected_downs.append(expected_down)
 
     print(f"{k:>6} {up_counts.get(k, 0):>4} {down_counts.get(k, 0):>6} {expected_up:>10.0f} {expected_down:>10.0f}")
+
+
+# --- Shuffle test ---
+rng = np.random.default_rng(42)
+shuffled_counts = []
+
+for _ in range(1000):
+    shuffled_days = rng.permutation(days).tolist()
+    shuffled_streaks = count_streaks(shuffled_days)
+    shuffled_counts.append(len(shuffled_streaks))
+
+print("Original streaks:", len(streaks))
+print("Shuffled streaks max (1000 runs): ", max(shuffled_counts))
+print("Shuffled streaks min (1000 runs): ", min(shuffled_counts))
+print("Shuffled streaks mean (1000 runs): ", sum(shuffled_counts)/len(shuffled_counts))
+
+shuffled_counts = np.array(shuffled_counts)
+average_shuffled_counts = shuffled_counts.mean()
+gap = abs(len(streaks)-average_shuffled_counts)
+print(gap)
+shuffled_gap = np.abs(shuffled_counts - average_shuffled_counts)
+print(shuffled_gap[0])
+p_value = (shuffled_gap >= gap).mean()
+print(p_value)
 
 # --- Plots ---
 
