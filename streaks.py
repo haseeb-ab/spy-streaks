@@ -69,21 +69,21 @@ shuffled_counts = []
 long_streaks = count_long_streaks(streaks,5)
 shuffled_long_streaks=[]
 
-for _ in range(1000):
+for _ in range(10000):
     shuffled_days = rng.permutation(days).tolist()
     shuffled_streaks = count_streaks(shuffled_days)
     shuffled_counts.append(len(shuffled_streaks))
     shuffled_long_streaks.append(count_long_streaks(shuffled_streaks,5))
 
 print("Original streaks:", len(streaks))
-print("Shuffled streaks max (1000 runs): ", max(shuffled_counts))
-print("Shuffled streaks min (1000 runs): ", min(shuffled_counts))
-print("Shuffled streaks mean (1000 runs): ", sum(shuffled_counts)/len(shuffled_counts))
+print("Shuffled streaks max (10000 runs): ", max(shuffled_counts))
+print("Shuffled streaks min (10000 runs): ", min(shuffled_counts))
+print("Shuffled streaks mean (10000 runs): ", sum(shuffled_counts)/len(shuffled_counts))
 
 print("\nOriginal long streaks count:", long_streaks)
-print("Shuffled long streaks count max (1000 runs)", max(shuffled_long_streaks))
-print("Shuffled long streaks count min (1000 runs)", min(shuffled_long_streaks))
-print("Shuffled long streaks count mean (1000 runs)", sum(shuffled_long_streaks)/len(shuffled_long_streaks))
+print("Shuffled long streaks count max (10000 runs)", max(shuffled_long_streaks))
+print("Shuffled long streaks count min (10000 runs)", min(shuffled_long_streaks))
+print("Shuffled long streaks count mean (10000 runs)", sum(shuffled_long_streaks)/len(shuffled_long_streaks))
 
 
 
