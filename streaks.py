@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from streak_counter import count_streaks, count_long_streaks
-import numpy as np
+from streak_counter import count_streaks
+from run_tests import run_tests
 
 # --- Load data ---
 
@@ -13,8 +13,8 @@ df = df.dropna()
 df = df[df["return"] != 0]
 df["up"] = (df["return"]>0).astype(int)
 
-print(f"Up days: {df["up"].sum()}")
-print(f"down days: {len(df)-df["up"].sum()}")
+print(f"Up days: {df['up'].sum()}")
+print(f"down days: {len(df)-df['up'].sum()}")
 p= df["up"].mean()
 print(f"p: {p:.2%}")
 
@@ -60,49 +60,6 @@ for k in range(1, longest_up + 1):
     expected_downs.append(expected_down)
 
     print(f"{k:>6} {up_counts.get(k, 0):>4} {down_counts.get(k, 0):>6} {expected_up:>10.0f} {expected_down:>10.0f}")
-
-
-# --- Shuffle test ---
-rng = np.random.default_rng(42)
-shuffled_counts = []
-
-long_streaks = count_long_streaks(streaks,5)
-shuffled_long_streaks=[]
-
-for _ in range(10000):
-    shuffled_days = rng.permutation(days).tolist()
-    shuffled_streaks = count_streaks(shuffled_days)
-    shuffled_counts.append(len(shuffled_streaks))
-    shuffled_long_streaks.append(count_long_streaks(shuffled_streaks,5))
-
-print("Original streaks:", len(streaks))
-print("Shuffled streaks max (10000 runs): ", max(shuffled_counts))
-print("Shuffled streaks min (10000 runs): ", min(shuffled_counts))
-print("Shuffled streaks mean (10000 runs): ", sum(shuffled_counts)/len(shuffled_counts))
-
-print("\nOriginal long streaks count:", long_streaks)
-print("Shuffled long streaks count max (10000 runs)", max(shuffled_long_streaks))
-print("Shuffled long streaks count min (10000 runs)", min(shuffled_long_streaks))
-print("Shuffled long streaks count mean (10000 runs)", sum(shuffled_long_streaks)/len(shuffled_long_streaks))
-
-
-
-
-shuffled_counts = np.array(shuffled_counts)
-average_shuffled_counts = shuffled_counts.mean()
-gap = abs(len(streaks)-average_shuffled_counts)
-print("\nGap:", gap)
-shuffled_gap = np.abs(shuffled_counts - average_shuffled_counts)
-p_value = (shuffled_gap >= gap).mean()
-print("P-value:", p_value)
-
-shuffled_long_streaks=np.array(shuffled_long_streaks)
-average_shuffled_long_streaks = shuffled_long_streaks.mean()
-long_streaks_gap = abs(long_streaks - average_shuffled_long_streaks)
-print("\nLong streaks gap:", long_streaks_gap)
-shuffled_long_streaks_gap = np.abs(shuffled_long_streaks - average_shuffled_long_streaks)
-long_streaks_p_value = (shuffled_long_streaks_gap >= long_streaks_gap).mean()
-print("Long streaks p-value:", long_streaks_p_value)
 
 
 # --- Plots ---
