@@ -29,8 +29,8 @@ def run_tests(name, days):
         shuffled_streaks = count_streaks(shuffled_days)
         shuffled_counts.append(len(shuffled_streaks))
         shuffled_long_streaks.append(count_long_streaks(shuffled_streaks,5))
-    print("---tests for " + name + " ---")
-    print("Original streaks:", len(streaks))
+    print("\n\n---tests for " + name + " ---")
+    print("\nOriginal streaks:", len(streaks))
     print("Shuffled streaks max (10000 runs): ", max(shuffled_counts))
     print("Shuffled streaks min (10000 runs): ", min(shuffled_counts))
     print("Shuffled streaks mean (10000 runs): ", sum(shuffled_counts)/len(shuffled_counts))
@@ -61,8 +61,9 @@ def run_tests(name, days):
 
     switching_rate=(len(streaks)-1)/(len(days)-1)
     shuffled_rate = (average_shuffled_counts - 1) / (len(days) - 1)
-    print(f"Switching rate: {switching_rate:.1%} (shuffled average: {shuffled_rate:.1%})")
+    print(f"\nSwitching rate: {switching_rate:.1%} (shuffled average: {shuffled_rate:.1%})")
 
 
 if __name__ == "__main__":
     run_tests("SPY", load_days("data/spy.csv"))
+    run_tests("Bitcoin", load_days("data/btc.csv"))
