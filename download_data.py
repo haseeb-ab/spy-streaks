@@ -1,15 +1,14 @@
 import yfinance as yf
-import pandas as pd
 
-df = yf.download("SPY", start="1993-01-29", end="2026-12-24", auto_adjust=True)
-# When we download the data we don't want to be using data from today because today hasn't finished yet.
-if(pd.Timestamp.today().normalize()==df.index[-1]):
-    df= df.iloc[:-1]
-# Newer yfinance versions give columns two-level names; this flattens them
-if hasattr(df.columns, "levels"):
-    df.columns = df.columns.get_level_values(0)
+END = "2026-12-24"  # not included, so the last day is Dec 23
 
-df.to_csv("data/spy.csv")
-print(df.head())
-print(df.tail())
-print("Rows:", len(df))
+def download(ticker, start, path):
+    df = yf.download(ticker, start=start, end=END, auto_adjust=True)
+    # Newer yfinance versions give columns two-level names; this flattens them
+    if hasattr(df.columns, "levels"):
+        df.columns = df.columns.get_level_values(0)
+    df.to_csv(path)
+    print(ticker, "rows:", len(df), "from", df.index[0].date(), "to", df.index[-1].date())
+
+download("SPY", "1993-01-29", "data/spy.csv")
+download("BTC-USD", "2014-09-17", "data/btc.csv")
