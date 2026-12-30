@@ -67,3 +67,4 @@ def run_tests(name, days):
 if __name__ == "__main__":
     run_tests("SPY", load_days("data/spy.csv"))
     run_tests("Bitcoin", load_days("data/btc.csv"))
+    run_tests("Gold", load_days("data/gold.csv"))

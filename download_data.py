@@ -12,3 +12,4 @@ def download(ticker, start, path):
 
 download("SPY", "1993-01-29", "data/spy.csv")
 download("BTC-USD", "2014-09-17", "data/btc.csv")
+download("GLD", "2004-11-18", "data/gold.csv")
