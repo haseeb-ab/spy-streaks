@@ -18,6 +18,8 @@ I then shuffled the order of those days 10,000 times. Shuffling keeps the same n
 
 The switching rate is how often the direction changes from one day to the next.
 
+In statistics, streaks are called "runs," and Test 1 is a shuffle-based version of the runs test.
+
 ## Results
 
 **Test 1: How often does the direction switch?** (based on the total number of streaks)
@@ -43,6 +45,10 @@ All three assets switch direction more often than chance predicts, and all three
 **Bitcoin** has a switching gap about twice as big as SPY's (p = 0.005), and about 16% fewer long streaks (p = 0.021). I predicted this one correctly: I expected people to sell after it went up and buy after it went down.
 
 **Gold** has a switching gap about the same size as Bitcoin's (p = 0.0006), and about 15% fewer long streaks (p = 0.017). I predicted the opposite. I expected momentum, because people buy gold as a safe haven and hold on to it.
+
+## Next test: calm vs. volatile years
+
+My guess, made before running the test: SPY switches direction more than chance mostly in volatile years. In scary years, some people panic-sell while others rush to buy the dip, so the market keeps flipping back and forth.
 
 ## Limitations
 
